@@ -149,3 +149,31 @@ small{font-size:14px}small span{color:var(--o)}
 .adm textarea{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font:13px ui-monospace,monospace}.wide{grid-column:1/-1}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs span{position:relative}.thumbs img{height:70px;border-radius:8px}.thumbs button{position:absolute;top:2px;right:2px;padding:0 6px!important;border-radius:6px!important;background:#000!important}
 @media(min-width:1001px){.pill a{padding:12px 30px}}
+
+/* mobile navigation (<=600px) */
+.burger{display:none;width:46px;height:46px;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .3s,background .3s;-webkit-tap-highlight-color:transparent}
+.burger span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.burger:hover{border-color:var(--o);background:rgba(255,77,20,.14)}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);background:var(--o)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);background:var(--o)}
+.mnav-ov{position:fixed;inset:0;z-index:90;background:rgba(3,2,2,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.mnav-ov.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.mnav{position:fixed;top:0;right:0;bottom:0;z-index:100;display:flex;flex-direction:column;width:min(340px,86vw);max-width:100%;padding:calc(18px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:radial-gradient(120% 55% at 100% 0%,rgba(255,77,20,.16),transparent 62%),linear-gradient(165deg,#150c07 0%,#0a0807 48%,#070606 100%);border-left:1px solid rgba(255,77,20,.32);box-shadow:-24px 0 70px rgba(0,0,0,.65);overflow-y:auto;overscroll-behavior:contain;transform:translateX(103%);visibility:hidden;transition:transform .44s cubic-bezier(.22,.9,.26,1),visibility 0s linear .44s}
+.mnav.on{transform:none;visibility:visible;transition:transform .44s cubic-bezier(.22,.9,.26,1)}
+.mnav-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mnav-top .logo{font-size:27px}
+.mnav-x{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.05);font-size:17px;line-height:1;transition:border-color .3s,color .3s,background .3s}
+.mnav-x:hover{border-color:var(--o);color:var(--o);background:rgba(255,77,20,.12)}
+.mnav-links{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.mnav-links a{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-radius:14px;border:1px solid transparent;font-size:20px;font-weight:500;color:#eee;transition:background .25s,border-color .25s,color .25s}
+.mnav-links a:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.mnav-links a.on{color:var(--o);border-color:rgba(255,77,20,.38);background:rgba(255,77,20,.1)}
+.mnav-links small{font-size:10px;letter-spacing:.22em;color:rgba(255,255,255,.32)}
+.mnav-links a.on small{color:var(--o)}
+.mnav-resume{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:11px;padding:15px 18px;border-radius:14px;background:var(--o);color:#160b06;font-size:15px;font-weight:600;letter-spacing:.01em;transition:transform .25s,box-shadow .25s,background .25s}
+.mnav-resume svg{font-size:17px}
+.mnav-resume:hover{background:#ff6a38;box-shadow:0 12px 32px rgba(255,77,20,.35);transform:translateY(-1px)}
+.burger:focus-visible,.mnav a:focus-visible,.mnav button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+@media(max-width:600px){.burger{display:inline-flex}.pill,.dl{display:none}.nav{padding:0 4vw}}
+@media(min-width:601px){.burger,.mnav,.mnav-ov{display:none!important}}
