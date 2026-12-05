@@ -3,8 +3,15 @@ import fs from "fs/promises";
 import path from "path";
 export async function POST(req: Request) {
   if (process.env.NODE_ENV === "production") return NextResponse.json({ error: "Saving works only locally (npm run dev). Then commit & push to deploy." }, { status: 403 });
+  const expected = process.env.ADMIN_PASSWORD;
+  if (!expected) {
+    return NextResponse.json(
+      { error: "Admin saving is disabled. Add ADMIN_PASSWORD to .env.local, then restart the dev server." },
+      { status: 503 }
+    );
+  }
   const f = await req.formData();
-  if (f.get("password") !== (process.env.ADMIN_PASSWORD || "shan123")) return NextResponse.json({ error: "Wrong password" }, { status: 401 });
+  if (f.get("password") !== expected) return NextResponse.json({ error: "Wrong password" }, { status: 401 });
   const list = JSON.parse(String(f.get("projects")));
   const up = path.join(process.cwd(), "public/uploads"); await fs.mkdir(up, { recursive: true });
   const put = async (id: string, file: File) => { const name = `${id}-${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`; await fs.writeFile(path.join(up, name), Buffer.from(await file.arrayBuffer())); return "/uploads/" + name; };
